@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>BREAD LAUNCH — Deploy Your Token</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0a0a0a;
+      --bg2:       #111111;
+      --bg3:       #1a1a1a;
+      --bg4:       #242424;
+      --border:    rgba(255,255,255,.08);
+      --border2:   rgba(255,255,255,.15);
+      --gold:      #f5c842;
+      --gold2:     #e8a020;
+      --amber:     #ff8c00;
+      --danger:    #ef4444;
+      --success:   #34d399;
+      --text:      #f0ede8;
+      --muted:     #888;
+      --muted2:    #555;
+      --focus:     rgba(245,200,66,.35);
+      --radius:    10px;
+      --font:      'Space Grotesk', system-ui, sans-serif;
+      --mono:      'Space Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999; opacity: .4;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(10,10,10,.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1100px; margin: 0 auto; padding: 0 32px;
+      display: flex; align-items: center;
+      justify-content: space-between; height: 68px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 11px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 16px rgba(245,200,66,.25);
+    }
+    .logo-name strong { font-size: 1.05rem; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; display: block; line-height: 1.1; }
+    .logo-name span { font-size: .62rem; color: var(--muted); letter-spacing: 2.5px; text-transform: uppercase; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 50px; cursor: pointer;
+      font-family: var(--font); font-size: .78rem; font-weight: 600;
+      transition: all .2s; letter-spacing: .5px;
+    }
+    .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 20px; border-radius: 8px;
+      font-family: var(--font); font-weight: 600; font-size: .875rem;
+      cursor: pointer; text-decoration: none; border: none;
+      transition: all .2s;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--amber)); color: #0a0a0a; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 24px rgba(245,200,66,.35); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .wallet-chip {
+      font-size: .8rem; color: var(--gold); font-family: var(--mono);
+      background: rgba(245,200,66,.08); border: 1px solid rgba(245,200,66,.2);
+      padding: 5px 14px; border-radius: 50px; display: none;
+    }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      text-align: center; padding: 60px 24px 44px;
+      position: relative; z-index: 1;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(245,200,66,.25); background: rgba(245,200,66,.04);
+      padding: 5px 16px; border-radius: 50px;
+      font-size: .72rem; letter-spacing: 2.5px; color: var(--muted);
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -1px; margin-bottom: 10px; }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p { color: var(--muted); font-size: .95rem; }
+
+    /* ── STEPS BAR ── */
+    .steps-bar {
+      display: flex; align-items: center; justify-content: center;
+      max-width: 640px; margin: 0 auto 48px; padding: 0 24px;
+      position: relative; z-index: 1;
+    }
+    .step-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+    .step-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--border2); background: var(--bg2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700; font-family: var(--mono);
+      color: var(--muted); transition: all .3s; position: relative; z-index: 1;
+    }
+    .step-circle.active { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 14px rgba(245,200,66,.2); }
+    .step-circle.done { background: var(--gold); border-color: var(--gold); color: #0a0a0a; }
+    .step-label { font-size: .72rem; color: var(--muted); margin-top: 7px; white-space: nowrap; letter-spacing: .5px; }
+    .step-label.active { color: var(--gold); }
+    .step-line { flex: 1; height: 1px; background: var(--border); margin: 0 4px; margin-bottom: 26px; transition: background .3s; }
+    .step-line.done { background: var(--gold); }
+
+    /* ── LAYOUT ── */
+    .main { max-width: 820px; margin: 0 auto; padding: 0 24px 100px; position: relative; z-index: 1; }
+
+    /* ── WALLET BANNER ── */
+    .wallet-banner {
+      background: rgba(245,200,66,.04); border: 1px solid rgba(245,200,66,.2);
+      border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .wallet-banner.hidden { display: none; }
+    .wallet-banner p { font-size: .9rem; color: var(--muted); flex: 1; }
+
+    /* ── FORM CARDS ── */
+    .form-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 28px 28px; margin-bottom: 16px;
+      transition: border-color .2s;
+    }
+    .form-card:focus-within { border-color: rgba(245,200,66,.2); }
+    .card-header {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1rem; font-weight: 700; margin-bottom: 24px;
+      letter-spacing: -.3px;
+    }
+    .card-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(245,200,66,.08); border: 1px solid rgba(245,200,66,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .card-num {
+      font-family: var(--mono); font-size: .65rem; color: var(--muted2);
+      margin-left: auto;
+    }
+
+    /* ── FORM ELEMENTS ── */
+    .form-row { display: grid; gap: 16px; margin-bottom: 16px; }
+    .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+    .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label {
+      font-size: .8rem; font-weight: 600; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      text-transform: uppercase; letter-spacing: .8px;
+    }
+    .required { color: var(--danger); }
+    .form-hint { font-size: .75rem; color: var(--muted2); margin-top: 3px; line-height: 1.5; }
+
+    input[type=text], input[type=number], input[type=url], textarea, select {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px 14px;
+      color: var(--text); font-size: .9rem; font-family: var(--font);
+      width: 100%; outline: none; transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(245,200,66,.4); box-shadow: 0 0 0 3px rgba(245,200,66,.08);
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted2); }
+    textarea { resize: vertical; min-height: 86px; }
+    select { cursor: pointer; }
+    select option { background: #1a1a1a; color: var(--text); }
+
+    /* ── CHAIN OPTIONS ── */
+    .chain-options { display: flex; gap: 12px; flex-wrap: wrap; }
+    .chain-opt {
+      flex: 1; min-width: 180px; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg3); cursor: pointer; transition: all .2s;
+      display: flex; align-items: center; gap: 10px; position: relative;
+    }
+    .chain-opt.selected { border-color: rgba(245,200,66,.4); background: rgba(245,200,66,.04); }
+    .chain-opt.disabled { opacity: .4; cursor: not-allowed; }
+    .chain-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .chain-dot.eth { background: #627eea; }
+    .chain-name { font-weight: 600; font-size: .88rem; }
+    .chain-badge { font-size: .68rem; background: rgba(245,200,66,.1); color: var(--gold); padding: 2px 8px; border-radius: 50px; margin-left: auto; }
+    .chain-check { position: absolute; right: 12px; top: 12px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); color: #0a0a0a; font-size: .7rem; display: none; align-items: center; justify-content: center; font-weight: 900; }
+    .chain-opt.selected .chain-check { display: flex; }
+
+    /* ── IMAGE UPLOAD ── */
+    .upload-zone {
+      border: 1px dashed rgba(255,255,255,.12); border-radius: var(--radius);
+      padding: 28px; text-align: center; cursor: pointer;
+      background: var(--bg3); position: relative; transition: border-color .2s;
+    }
+    .upload-zone:hover { border-color: rgba(245,200,66,.3); background: rgba(245,200,66,.02); }
+    .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+    .upload-icon { font-size: 2rem; margin-bottom: 8px; }
+    .upload-text { font-size: .85rem; color: var(--muted); }
+    .upload-sub { font-size: .74rem; color: var(--muted2); margin-top: 4px; }
+    .upload-preview { display: none; width: 72px; height: 72px; border-radius: 50%; overflow: hidden; margin: 0 auto 10px; border: 2px solid var(--gold); }
+    .upload-preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── TAX SLIDERS ── */
+    .tax-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .slider-group { display: flex; flex-direction: column; gap: 8px; }
+    .slider-label-row { display: flex; justify-content: space-between; align-items: center; }
+    .slider-label-row .lbl { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .slider-val { font-size: 1.1rem; font-weight: 700; color: var(--gold); font-family: var(--mono); }
+    input[type=range] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 5px; border-radius: 50px;
+      background: linear-gradient(90deg, var(--gold) var(--pct,10%), rgba(255,255,255,.08) var(--pct,10%));
+      border: none; padding: 0; cursor: pointer; outline: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); border: 2px solid var(--bg2); cursor: pointer;
+      box-shadow: 0 2px 8px rgba(245,200,66,.4);
+    }
+
+    /* ── ALLOC ── */
+    .alloc-warning {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(245,200,66,.04); border: 1px solid rgba(245,200,66,.15);
+      border-radius: 9px; padding: 10px 14px; font-size: .82rem; color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .alloc-grid { display: flex; flex-direction: column; gap: 12px; }
+    .alloc-item {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .alloc-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .alloc-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .alloc-name { font-size: .88rem; font-weight: 600; flex: 1; }
+    .alloc-pct { font-size: .95rem; font-weight: 700; color: var(--gold); font-family: var(--mono); min-width: 42px; text-align: right; }
+    .alloc-bar-wrap { height: 4px; background: rgba(255,255,255,.06); border-radius: 50px; overflow: hidden; margin-bottom: 10px; }
+    .alloc-bar { height: 100%; border-radius: 50px; transition: width .2s; }
+    input.alloc-input { padding: 9px 12px; font-size: .88rem; }
+    .alloc-total-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 12px; padding: 12px 16px;
+      background: var(--bg3); border-radius: 10px; border: 1px solid var(--border);
+    }
+    .alloc-total-label { font-size: .85rem; color: var(--muted); }
+    .alloc-total-val { font-size: 1rem; font-weight: 700; font-family: var(--mono); }
+    .alloc-total-val.ok { color: var(--success); }
+    .alloc-total-val.error { color: var(--danger); }
+
+    /* ── LINKS ── */
+    .link-grid { display: flex; flex-direction: column; gap: 10px; }
+    .link-wrap { position: relative; display: flex; align-items: center; }
+    .link-icon { position: absolute; left: 12px; font-size: .95rem; pointer-events: none; width: 24px; text-align: center; }
+    .link-wrap input { padding-left: 42px; }
+
+    /* ── SUBMIT ── */
+    .submit-zone { text-align: center; margin-top: 24px; }
+    .btn-launch {
+      width: 100%; max-width: 460px; padding: 16px 36px;
+      font-size: 1.05rem; border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: #0a0a0a; font-weight: 700; cursor: pointer; border: none;
+      transition: all .25s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-launch:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(245,200,66,.3); }
+    .btn-launch:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .launch-hint { font-size: .78rem; color: var(--muted2); margin-top: 12px; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.8);
+      backdrop-filter: blur(8px); z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--bg2); border: 1px solid var(--border2);
+      border-radius: 20px; padding: 32px 28px; max-width: 500px; width: 100%;
+      text-align: center; position: relative;
+      animation: modal-in .25s ease; max-height: 85vh;
+      display: flex; flex-direction: column;
+    }
+    .modal-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+    .modal-btns { flex-shrink: 0; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    @keyframes modal-in { from{opacity:0;transform:scale(.93)} to{opacity:1;transform:scale(1)} }
+    .modal-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .modal h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -.5px; }
+    .modal p { font-size: .9rem; color: var(--muted); margin-bottom: 20px; }
+    .modal-status { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .85rem; color: var(--muted); margin-bottom: 20px; }
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.1); border-top-color: var(--gold); border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .contract-box {
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 16px; text-align: left; display: none;
+    }
+    .contract-label { font-size: .72rem; color: var(--muted); margin-bottom: 4px; letter-spacing: .5px; text-transform: uppercase; }
+    .contract-addr { font-family: var(--mono); font-size: .82rem; color: var(--gold); word-break: break-all; }
+    .btn-copy { background: rgba(245,200,66,.08); border: 1px solid rgba(245,200,66,.2); color: var(--gold); padding: 9px 22px; border-radius: 50px; cursor: pointer; font-size: .85rem; font-weight: 600; transition: all .2s; }
+    .btn-copy:hover { background: rgba(245,200,66,.16); }
+    .btn-bscscan { background: transparent; border: 1px solid var(--border2); color: var(--muted); padding: 9px 22px; border-radius: 50px; cursor: pointer; font-size: .85rem; font-weight: 600; text-decoration: none; transition: all .2s; }
+    .btn-bscscan:hover { border-color: var(--text); color: var(--text); }
+    .btn-close { background: transparent; border: 1px solid var(--border); color: var(--muted2); padding: 9px 22px; border-radius: 50px; cursor: pointer; font-size: .85rem; transition: all .2s; }
+    .btn-close:hover { color: var(--text); border-color: var(--border2); }
+
+
+    /* protect info */
+    .protect-info { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; font-size: .8rem; color: var(--muted); line-height: 1.7; margin-top: 8px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 640px) {
+      .form-row.cols-2, .form-row.cols-3, .tax-row { grid-template-columns: 1fr; }
+      .form-card { padding: 20px 16px; }
+      .chain-options { flex-direction: column; }
+      nav { padding: 0 16px; height: auto; flex-wrap: wrap; gap: 6px; justify-content: center; }
+      .logo-icon { width: 28px; height: 28px; border-radius: 7px; font-size: 1rem; }
+      .logo-name strong { font-size: .8rem; letter-spacing: 1px; }
+      .logo-name span { font-size: .52rem; letter-spacing: 1.5px; }
+      .nav-right { gap: 4px; flex-wrap: wrap; }
+      .btn { padding: 5px 10px; font-size: .72rem; }
+      .lang-toggle { padding: 4px 8px; font-size: .68rem; }
+      .wallet-chip { font-size: .62rem; padding: 3px 8px; }
+      .page-hero { padding: 36px 16px 28px; }
+      .page-hero h1 { font-size: 1.5rem; }
+    }
+    @media(max-width: 400px) {
+      .logo-name span { display: none; }
+    }
+  </style>
+  <script src="ethers.umd.min.js"></script>
+  <script src="contract_data.js?v=20260602r6"></script>
+  <script>
+    // v20260602r6: 95%→owner部署时发, 2.5% mint + 2.5% LP, BNB累积满后一次性加底池(平开)
+    if(typeof CONTRACT_DATA !== 'undefined' && typeof CONTRACT_DATA.BYTECODE === 'string'){
+      var bcLen = CONTRACT_DATA.BYTECODE.length;
+      if(bcLen === 39860){ console.log('[版本检测] ✅ 最新版合约（r6 平开）'); }
+      else { console.warn('[版本检测] ⚠️ 不是最新版！请 Ctrl+Shift+R 强制刷新后重新部署！当前长度:', bcLen, '应有:', 39860); }
+    }
+  </script>
+  <script src="factory_data.js?v=20260601r3"></script>
+  <script src="vanity_deployer_data.js?v=20260602r1"></script>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <nav>
+    <a class="logo" href="index.html">
+      <div class="logo-icon">🍞</div>
+      <div class="logo-name">
+        <strong>BREAD LAUNCH</strong>
+        <span>BNB Token Platform</span>
+      </div>
+    </a>
+    <div class="nav-right">
+      <button class="lang-toggle" id="btn-lang" onclick="toggleLang()">中文</button>
+      <span class="wallet-chip" id="wallet-addr-display"></span>
+      <button class="btn btn-outline" id="btn-connect" onclick="connectWallet()">Connect Wallet</button>
+      <button class="btn btn-outline" id="btn-admin-nav" onclick="openAdminPanelByAddress()" style="display:none;border-color:rgba(245,200,66,.4);color:var(--gold)">⚙ Manage</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<div class="page-hero">
+  <div class="hero-label" data-i18n="hero.label">Token Factory · BNB Chain</div>
+  <h1 data-i18n="hero.title">Deploy Your <span>Token</span></h1>
+  <p data-i18n="hero.desc">Fill in the parameters below. Your audited smart contract goes live on BNB Chain in under 60 seconds.</p>
+</div>
+
+<!-- ═══ STEPS ═══ -->
+<div class="steps-bar" id="steps-bar">
+  <div class="step-item">
+    <div class="step-circle active" id="sc1">01</div>
+    <div class="step-label active" id="sl1" data-i18n="step.1">Connect</div>
+  </div>
+  <div class="step-line" id="line1"></div>
+  <div class="step-item">
+    <div class="step-circle" id="sc2">02</div>
+    <div class="step-label" id="sl2" data-i18n="step.2">Configure</div>
+  </div>
+  <div class="step-line" id="line2"></div>
+  <div class="step-item">
+    <div class="step-circle" id="sc3">03</div>
+    <div class="step-label" id="sl3" data-i18n="step.3">Sign TX</div>
+  </div>
+  <div class="step-line" id="line3"></div>
+  <div class="step-item">
+    <div class="step-circle" id="sc4">04</div>
+    <div class="step-label" id="sl4" data-i18n="step.4">Live 🟡</div>
+  </div>
+</div>
+
+<!-- ═══ MAIN FORM ═══ -->
+<main class="main">
+
+  <!-- Wallet Banner -->
+  <div class="wallet-banner" id="wallet-banner">
+    <span style="font-size:1.3rem;flex-shrink:0">⚠️</span>
+    <p data-i18n="wallet.banner">Connect your wallet to deploy a token on BNB Chain.</p>
+    <button class="btn btn-gold" style="flex-shrink:0;padding:9px 20px;font-size:.85rem" onclick="connectWallet()" data-i18n="wallet.connect">Connect Wallet</button>
+  </div>
+
+  <!-- 01 · Token Info -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">🍞</div>
+      <span data-i18n="card.identity">Token Identity</span>
+      <span class="card-num">01 / 07</span>
+    </div>
+
+    <div class="form-row cols-2">
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.name">Token Name</span> <span class="required">*</span></label>
+        <input type="text" id="tokenName" placeholder="e.g. Bread Coin" maxlength="64" />
+        <span class="form-hint" data-i18n="hint.name">Full display name of your token</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.symbol">Symbol</span> <span class="required">*</span></label>
+        <input type="text" id="tokenSymbol" placeholder="e.g. BREAD" maxlength="10" oninput="this.value=this.value.toUpperCase()" />
+        <span class="form-hint" data-i18n="hint.symbol">3–8 uppercase letters (ticker)</span>
+      </div>
+    </div>
+
+    <div class="form-row cols-2">
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.supply">Total Supply</span> <span class="required">*</span></label>
+        <input type="number" id="totalSupply" placeholder="1000000000" min="1" />
+        <span class="form-hint" data-i18n="hint.supply">Total number of tokens to create</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.network">Network</span> <span class="required">*</span></label>
+        <div class="chain-options">
+          <div class="chain-opt selected" onclick="selectChain('bsc',this)">
+            <div class="chain-dot"></div>
+            <span class="chain-name">BNB Chain</span>
+            <span class="chain-badge">Active</span>
+            <div class="chain-check">✓</div>
+          </div>
+          <div class="chain-opt disabled" onclick="">
+            <div class="chain-dot eth"></div>
+            <span class="chain-name">Ethereum</span>
+            <span class="chain-badge" style="background:rgba(255,255,255,.05);color:var(--muted2)">Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Upload -->
+    <div class="form-group">
+      <label class="form-label"><span data-i18n="field.logo">Token Logo</span> <span style="font-size:.72rem;color:var(--muted2);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="logoFile" accept="image/*" onchange="handleLogoUpload(event)" />
+        <div id="upload-placeholder">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text" data-i18n="upload.text">Drop your logo here or click to browse</div>
+          <div class="upload-sub" data-i18n="upload.sub">PNG, JPG, GIF — max 500 KB · Will be displayed at 200×200px</div>
+        </div>
+        <div class="upload-preview" id="upload-preview">
+          <img id="preview-img" src="" alt="preview" />
+        </div>
+        <div id="upload-filename" style="font-size:.75rem;color:var(--muted2);display:none"></div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group" style="margin-top:16px">
+      <label class="form-label"><span data-i18n="field.desc">Description</span> <span style="font-size:.72rem;color:var(--muted2);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <textarea id="tokenDesc" placeholder="Tell the community what your token is about..." maxlength="280"></textarea>
+      <span class="form-hint" data-i18n="hint.desc">Max 280 characters · Displayed on the token card</span>
+    </div>
+  </div>
+
+  <!-- 02 · Mint & Presale -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">💰</div>
+      <span data-i18n="card.presale">Mint & Presale Settings</span>
+      <span class="card-num">02 / 06</span>
+    </div>
+
+    <div class="form-row cols-2">
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.mintPrice">Mint Price (BNB)</span> <span class="required">*</span></label>
+        <input type="number" id="mintCost" placeholder="0.1" step="0.001" min="0.001" />
+        <span class="form-hint" data-i18n="hint.mintPrice">BNB required per mint transaction</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.fillBNB">Fundraise Target (BNB)</span> <span class="required">*</span></label>
+        <input type="number" id="fillBNB" placeholder="10" step="0.1" min="0.1" />
+        <span class="form-hint" data-i18n="hint.fillBNB">Total BNB to collect before trading opens</span>
+      </div>
+    </div>
+
+    <div class="form-row cols-2">
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="field.minHold">Min Hold for Dividend</span> <span class="required">*</span></label>
+        <input type="number" id="minHold" placeholder="1000" min="0" />
+        <span class="form-hint" data-i18n="hint.minHold">Min tokens to hold to receive BNB dividends</span>
+      </div>
+    </div>
+
+
+    <div class="form-group" style="margin-top:12px">
+      <label class="form-label"><span data-i18n="field.vanity">Contract Vanity Suffix</span> <span style="font-size:.72rem;color:var(--muted2);font-weight:400">(optional)</span></label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="font-family:var(--mono);color:var(--muted);font-size:.85rem">0x...</span>
+        <input type="text" id="vanitySuffix" placeholder="e.g. 6666" maxlength="8" style="flex:1" />
+      </div>
+      <span class="form-hint" data-i18n="hint.vanity">Custom contract address suffix (1-8 hex chars). Longer = slower deployment. Leave blank for random address.</span>
+    </div>
+  </div>
+
+  <!-- 04 · Tax Rates -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">📊</div>
+      <span data-i18n="card.tax">Tax Rates</span>
+      <span class="card-num">03 / 06</span>
+    </div>
+
+    <div class="tax-row">
+      <div class="slider-group">
+        <div class="slider-label-row">
+          <span class="lbl" data-i18n="field.buyTax">Buy Tax</span>
+          <span class="slider-val" id="buy-val">10.0%</span>
+        </div>
+        <input type="range" id="buyTax" min="0" max="25" step="0.5" value="10"
+          oninput="updateSlider(this,'buy-val')" style="--pct:40%" />
+        <span class="form-hint" data-i18n="hint.buyTax">Tax on each buy transaction (max 25%)</span>
+      </div>
+      <div class="slider-group">
+        <div class="slider-label-row">
+          <span class="lbl" data-i18n="field.sellTax">Sell Tax</span>
+          <span class="slider-val" id="sell-val">10.0%</span>
+        </div>
+        <input type="range" id="sellTax" min="0" max="25" step="0.5" value="10"
+          oninput="updateSlider(this,'sell-val')" style="--pct:40%" />
+        <span class="form-hint" data-i18n="hint.sellTax">Tax on each sell transaction (max 25%)</span>
+      </div>
+    </div>
+
+    <div class="protect-info" style="margin-top:20px" data-i18n="info.tax">
+      ⚙️ <strong>Additional Fees:</strong> 0.05% random airdrop tax is applied per trade.
+    </div>
+  </div>
+
+  <!-- 05 · Tax Allocation -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">🥧</div>
+      <span data-i18n="card.alloc">Tax Distribution</span>
+      <span class="card-num">04 / 06</span>
+    </div>
+
+    <div class="alloc-warning">
+      <span data-i18n="alloc.warn">⚠️ All four percentages must sum to exactly <strong>100%</strong></span>
+    </div>
+
+    <div class="alloc-grid">
+      <div class="alloc-item">
+        <div class="alloc-header">
+          <div class="alloc-dot" style="background:#f5c842"></div>
+          <span class="alloc-name" data-i18n="alloc.marketing">Marketing Wallet</span>
+          <span class="alloc-pct" id="a-mkt-pct">0%</span>
+        </div>
+        <div class="alloc-bar-wrap"><div class="alloc-bar" id="a-mkt-bar" style="background:#f5c842;width:0%"></div></div>
+        <input type="number" class="alloc-input" id="a-mkt" placeholder="0" min="0" max="100" oninput="updateAlloc()" />
+      </div>
+      <div class="alloc-item">
+        <div class="alloc-header">
+          <div class="alloc-dot" style="background:#ef4444"></div>
+          <span class="alloc-name" data-i18n="alloc.burn">Burn (→ Dead Address)</span>
+          <span class="alloc-pct" id="a-burn-pct">0%</span>
+        </div>
+        <div class="alloc-bar-wrap"><div class="alloc-bar" id="a-burn-bar" style="background:#ef4444;width:0%"></div></div>
+        <input type="number" class="alloc-input" id="a-burn" placeholder="0" min="0" max="100" oninput="updateAlloc()" />
+      </div>
+      <div class="alloc-item">
+        <div class="alloc-header">
+          <div class="alloc-dot" style="background:#34d399"></div>
+          <span class="alloc-name" data-i18n="alloc.dividend">BNB Dividends (Holders)</span>
+          <span class="alloc-pct" id="a-div-pct">0%</span>
+        </div>
+        <div class="alloc-bar-wrap"><div class="alloc-bar" id="a-div-bar" style="background:#34d399;width:0%"></div></div>
+        <input type="number" class="alloc-input" id="a-div" placeholder="0" min="0" max="100" oninput="updateAlloc()" />
+      </div>
+      <div class="alloc-item">
+        <div class="alloc-header">
+          <div class="alloc-dot" style="background:#818cf8"></div>
+          <span class="alloc-name" data-i18n="alloc.liquidity">Auto-Liquidity Pool</span>
+          <span class="alloc-pct" id="a-liq-pct">0%</span>
+        </div>
+        <div class="alloc-bar-wrap"><div class="alloc-bar" id="a-liq-bar" style="background:#818cf8;width:0%"></div></div>
+        <input type="number" class="alloc-input" id="a-liq" placeholder="100" min="0" max="100" oninput="updateAlloc()" />
+      </div>
+    </div>
+
+    <div class="alloc-total-row">
+      <span class="alloc-total-label" data-i18n="alloc.total">Total Allocation</span>
+      <span class="alloc-total-val" id="alloc-total">0%</span>
+    </div>
+  </div>
+
+  <!-- 06 · Wallets -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">👛</div>
+      <span data-i18n="card.wallets">Wallet Addresses</span>
+      <span class="card-num">05 / 06</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label"><span data-i18n="field.marketingWallet">Marketing Wallet</span> <span class="required">*</span></label>
+      <input type="text" id="marketingWallet" placeholder="0x... (defaults to your connected wallet)" />
+      <span class="form-hint" data-i18n="hint.marketingWallet">Receives the marketing portion of collected taxes</span>
+    </div>
+  </div>
+
+  <!-- 07 · Social Links -->
+  <div class="form-card">
+    <div class="card-header">
+      <div class="card-icon">🔗</div>
+      <span data-i18n="card.social">Social Links</span>
+      <span class="card-num">06 / 06</span>
+    </div>
+    <span class="form-hint" style="display:block;margin-bottom:18px" data-i18n="hint.social">All fields optional. Links appear on your token card.</span>
+    <div class="link-grid">
+      <div class="link-wrap">
+        <span class="link-icon">🌐</span>
+        <input type="url" id="lnk-website" placeholder="https://yourproject.com" />
+      </div>
+      <div class="link-wrap">
+        <span class="link-icon" style="font-family:serif;font-size:.9rem;font-weight:700">𝕏</span>
+        <input type="url" id="lnk-twitter" placeholder="https://x.com/yourproject" />
+      </div>
+      <div class="link-wrap">
+        <span class="link-icon">✈️</span>
+        <input type="url" id="lnk-telegram" placeholder="https://t.me/yourproject" />
+      </div>
+      <div class="link-wrap">
+        <span class="link-icon">💬</span>
+        <input type="url" id="lnk-discord" placeholder="https://discord.gg/invite" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Deploy Button -->
+  <div class="submit-zone">
+    <button class="btn-launch" id="btn-launch" onclick="deployToken()" disabled>
+      🍞 <span data-i18n="btn.deploy">Bake & Deploy Token</span>
+    </button>
+    <p class="launch-hint" data-i18n="hint.deploy">Deploying costs ~0.01 BNB in gas fees · Contract is verified on BSCScan automatically</p>
+  </div>
+
+</main>
+
+<!-- ═══ DEPLOY MODAL ═══ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-scroll" id="modal-scroll">
+      <div class="modal-icon" id="modal-icon">🍞</div>
+      <h3 id="modal-title">Baking Your Token...</h3>
+      <p id="modal-desc">Please sign the transaction in your wallet. Don't close this window.</p>
+      <div class="modal-status" id="modal-status">
+        <div class="spinner"></div>
+        <span id="modal-status-text">Waiting for signature...</span>
+      </div>
+      <div class="contract-box" id="contract-box">
+        <div class="contract-label">Contract Address</div>
+        <div class="contract-addr" id="contract-addr-text"></div>
+      </div>
+    </div>
+    <div class="modal-btns" id="modal-btns">
+      <button class="btn-copy" id="btn-copy" onclick="copyAddr()" style="display:none">Copy Address</button>
+      <a class="btn-bscscan" id="btn-bscscan" href="#" target="_blank" style="display:none">View on BSCScan</a>
+      <button class="btn-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── I18N ─── */
+var I18N = {
+  en: {
+    'hero.label':    'Token Factory · BNB Chain',
+    'hero.title':    'Deploy Your Token',
+    'hero.desc':     'Fill in the parameters below. Your audited smart contract goes live on BNB Chain in under 60 seconds.',
+    'step.1':        'Connect',
+    'step.2':        'Configure',
+    'step.3':        'Sign TX',
+    'step.4':        'Live 🟡',
+    'wallet.banner': 'Connect your wallet to deploy a token on BNB Chain.',
+    'wallet.connect': 'Connect Wallet',
+    'card.identity': 'Token Identity',
+    'field.name':    'Token Name',
+    'hint.name':     'Full display name of your token',
+    'field.symbol':  'Symbol',
+    'hint.symbol':   '3–8 uppercase letters (ticker)',
+    'field.supply':  'Total Supply',
+    'hint.supply':   'Total number of tokens to create',
+    'field.network': 'Network',
+    'upload.text':   'Drop your logo here or click to browse',
+    'upload.sub':    'PNG, JPG, GIF — max 500 KB · Will be displayed at 200×200px',
+    'field.desc':    'Description',
+    'hint.desc':     'Max 280 characters · Displayed on the token card',
+    'card.presale':  'Mint & Presale Settings',
+    'field.mintPrice':'Mint Price (BNB)',
+    'hint.mintPrice':'BNB required per mint transaction',
+    'field.fillBNB': 'Fundraise Target (BNB)',
+    'hint.fillBNB':  'Total BNB to collect before trading opens',
+    'field.minHold': 'Min Hold for Dividend',
+    'hint.minHold':  'Min tokens to hold to receive BNB dividends',
+    'field.whitelist':'Whitelist-only Mint',
+    'hint.whitelist':'Only whitelisted addresses can mint during presale phase',
+    'field.vanity':   'Contract Vanity Suffix',
+    'hint.vanity':   'Custom contract address suffix (1-8 hex chars). Longer = slower deployment.',
+    'card.tax':      'Tax Rates',
+    'field.buyTax':  'Buy Tax',
+    'hint.buyTax':   'Tax on each buy transaction (max 25%)',
+    'field.sellTax': 'Sell Tax',
+    'hint.sellTax':  'Tax on each sell transaction (max 25%)',
+    'info.tax':      '⚙️ <strong>Additional Fees:</strong> 0.05% random airdrop tax is applied per trade.',
+    'card.alloc':    'Tax Distribution',
+    'alloc.warn':    '⚠️ All four percentages must sum to exactly <strong>100%</strong>',
+    'alloc.marketing':'Marketing Wallet',
+    'alloc.burn':    'Burn (→ Dead Address)',
+    'alloc.dividend':'BNB Dividends (Holders)',
+    'alloc.liquidity':'Auto-Liquidity Pool',
+    'alloc.total':   'Total Allocation',
+    'card.wallets':  'Wallet Addresses',
+    'field.marketingWallet':'Marketing Wallet',
+    'hint.marketingWallet':'Receives the marketing portion of collected taxes',
+    'card.social':   'Social Links',
+    'hint.social':   'All fields optional. Links appear on your token card.',
+    'btn.deploy':    'Bake & Deploy Token',
+    'hint.deploy':   'Deploying costs ~0.01 BNB in gas fees · Contract is verified on BSCScan automatically',
+    'modal.wait':    'Baking Your Token...',
+    'modal.sign':    'Please sign the transaction in your wallet.',
+    'modal.success': 'Token Deployed!',
+    'modal.live':    'Your contract is live on BNB Chain. Mint is now open.',
+    'modal.fail':    'Deployment Failed',
+  },
+  zh: {
+    'hero.label':    '代币工厂 · BNB 链',
+    'hero.title':    '发射你的代币',
+    'hero.desc':     '填写以下参数，你的审计智能合约将在 60 秒内上线 BNB 链。',
+    'step.1':        '连接',
+    'step.2':        '配置',
+    'step.3':        '签名',
+    'step.4':        '上线 🟡',
+    'wallet.banner': '请连接钱包以在 BNB 链上发射代币。',
+    'wallet.connect': '连接钱包',
+    'card.identity': '代币身份',
+    'field.name':    '代币名称',
+    'hint.name':     '代币的完整显示名称',
+    'field.symbol':  '代币符号',
+    'hint.symbol':   '3–8 位大写字母（代码）',
+    'field.supply':  '总供应量',
+    'hint.supply':   '创建的代币总数量',
+    'field.network': '网络',
+    'upload.text':   '拖放 Logo 或点击浏览',
+    'upload.sub':    'PNG、JPG、GIF — 最大 500 KB · 显示为 200×200px',
+    'field.desc':    '描述',
+    'hint.desc':     '最多 280 个字符 · 显示在代币卡片上',
+    'card.presale':  'Mint & 预售设置',
+    'field.mintPrice':'Mint 价格 (BNB)',
+    'hint.mintPrice':'每次 Mint 交易需要的 BNB',
+    'field.fillBNB': '募资目标 (BNB)',
+    'hint.fillBNB':  '开放交易前需募集的总 BNB 数量',
+    'field.minHold': '分红最低持有量',
+    'hint.minHold':  '获得 BNB 分红需持有的最低代币数量',
+    'field.vanity':   '合约靓号后缀',
+    'hint.vanity':   '自定义合约地址尾号（1-8位十六进制）。越长碰撞越慢，留空则随机地址。',
+    'field.whitelist':'仅白名单 Mint',
+    'hint.whitelist':'预售阶段仅白名单地址可以 Mint',
+    'card.tax':      '税率设置',
+    'field.buyTax':  '买入税',
+    'hint.buyTax':   '每笔买入交易的税率（最高 25%）',
+    'field.sellTax': '卖出税',
+    'hint.sellTax':  '每笔卖出交易的税率（最高 25%）',
+    'info.tax':      '⚙️ <strong>附加费用：</strong>每笔交易额外收取 0.05% 随机空投税。',
+    'card.alloc':    '税收分配',
+    'alloc.warn':    '⚠️ 四个百分比之和必须恰好为 <strong>100%</strong>',
+    'alloc.marketing':'营销钱包',
+    'alloc.burn':    '燃烧（→ 黑洞地址）',
+    'alloc.dividend':'BNB 分红（持币人）',
+    'alloc.liquidity':'自动流动性池',
+    'alloc.total':   '总分配',
+    'card.wallets':  '钱包地址',
+    'field.marketingWallet':'营销钱包',
+    'hint.marketingWallet':'接收税收中营销部分的钱包地址',
+    'card.social':   '社交链接',
+    'hint.social':   '所有字段可选。链接将显示在代币卡片上。',
+    'btn.deploy':    '🍞 烘焙 & 发射代币',
+    'hint.deploy':   '发射约消耗 0.01 BNB Gas 费 · 合约将自动在 BSCScan 上验证',
+    'modal.wait':    '正在烘焙你的代币...',
+    'modal.sign':    '请在钱包中签名交易，不要关闭此窗口。',
+    'modal.success': '代币发射成功！',
+    'modal.live':    '你的合约已上线 BNB 链，Mint 现已开放。',
+    'modal.fail':    '发射失败',
+  }
+};
+
+var currentLang = 'en';
+
+function toggleLang() {
+  currentLang = (currentLang === 'en') ? 'zh' : 'en';
+  applyLang();
+}
+
+function applyLang() {
+  var dict = I18N[currentLang];
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    var key = el.getAttribute('data-i18n');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  // Update lang toggle button text
+  document.getElementById('btn-lang').textContent = (currentLang === 'en') ? '中文' : 'EN';
+  // Update html lang
+  document.documentElement.lang = (currentLang === 'en') ? 'en' : 'zh';
+}
+
+/* ─── CONSTANTS ─── */
+var BSC_CHAIN = {chainId:'0x38',chainName:'BNB Smart Chain',rpcUrls:['https://bsc-dataseed.binance.org/'],nativeCurrency:{name:'BNB',symbol:'BNB',decimals:18},blockExplorerUrls:['https://bscscan.com/']};
+var BSC_TESTNET = {chainId:'0x61',chainName:'BSC Testnet',rpcUrls:['https://data-seed-prebsc-1-s1.binance.org:8545/'],nativeCurrency:{name:'tBNB',symbol:'tBNB',decimals:18},blockExplorerUrls:['https://testnet.bscscan.com/']};
+var FACTORY_ADDR = '0x061B33E5f016C2433c828dA521Ce37000aa18c34';
+var API_BASE = (location.hostname==='localhost'||location.hostname==='127.0.0.1') ? 'http://localhost:3000' : 'https://'+location.hostname;
+
+var provider = null, signer = null, currentAccount = '', isTestnet = false;
+var logoDataUrl = '', deployedContract = '';
+
+/* ─── WALLET ─── */
+function getWP(){ if(window.tokenpocket && window.tokenpocket.isTokenPocket) return window.tokenpocket; if(window.ethereum) return window.ethereum; return null; }
+
+async function connectWallet(){
+  var wp = getWP();
+  if(!wp){ alert('No wallet detected. Please install MetaMask or TokenPocket.'); return; }
+  try {
+    var target = isTestnet ? BSC_TESTNET : BSC_CHAIN;
+    try { await wp.request({method:'wallet_switchEthereumChain',params:[{chainId:target.chainId}]}); }
+    catch(e){ if(e.code===4902) await wp.request({method:'wallet_addEthereumChain',params:[target]}); else throw e; }
+    var accts = await wp.request({method:'eth_requestAccounts'});
+    if(!accts||!accts.length) throw new Error('No accounts returned');
+    currentAccount = accts[0];
+    provider = new ethers.providers.Web3Provider(wp);
+    signer = provider.getSigner();
+    var net = await provider.getNetwork();
+    isTestnet = (net.chainId === 97);
+    var chip = document.getElementById('wallet-addr-display');
+    chip.textContent = currentAccount.slice(0,6)+'…'+currentAccount.slice(-4);
+    chip.style.display = 'inline-flex';
+    document.getElementById('btn-connect').textContent = (currentLang==='zh') ? '已连接 ✓' : 'Connected ✓';
+    document.getElementById('btn-connect').style.borderColor = 'rgba(245,200,66,.4)';
+    document.getElementById('btn-connect').style.color = 'var(--gold)';
+    document.getElementById('wallet-banner').classList.add('hidden');
+    document.getElementById('btn-launch').disabled = false;
+    setStep(2);
+    if(document.getElementById('marketingWallet').value === '') {
+      document.getElementById('marketingWallet').placeholder = currentAccount + (currentLang==='zh' ? ' (你的钱包)' : ' (your wallet)');
+    }
+    wp.on('accountsChanged', function(a){ if(!a.length) location.reload(); else { currentAccount=a[0]; chip.textContent=currentAccount.slice(0,6)+'…'+currentAccount.slice(-4); } });
+    wp.on('chainChanged', function(){ location.reload(); });
+  } catch(e){ alert('Connection failed: '+(e.reason||e.message)); }
+}
+
+/* ─── SLIDER ─── */
+function updateSlider(el, valId){
+  var v = parseFloat(el.value);
+  document.getElementById(valId).textContent = v.toFixed(1)+'%';
+  el.style.setProperty('--pct', (v/25*100)+'%');
+}
+
+/* ─── ALLOC ─── */
+function updateAlloc(){
+  var mkt  = parseFloat(document.getElementById('a-mkt').value)||0;
+  var burn = parseFloat(document.getElementById('a-burn').value)||0;
+  var div  = parseFloat(document.getElementById('a-div').value)||0;
+  var liq  = parseFloat(document.getElementById('a-liq').value)||0;
+  var tot = mkt+burn+div+liq;
+  ['mkt','burn','div','liq'].forEach(function(k){
+    var v = parseFloat(document.getElementById('a-'+k).value)||0;
+    document.getElementById('a-'+k+'-pct').textContent = Math.round(v)+'%';
+    document.getElementById('a-'+k+'-bar').style.width = Math.min(100,v)+'%';
+  });
+  var totalEl = document.getElementById('alloc-total');
+  totalEl.textContent = Math.round(tot)+'%';
+  totalEl.className = 'alloc-total-val '+(Math.round(tot)===100?'ok':'error');
+}
+
+/* ─── CHAIN SELECT ─── */
+function selectChain(name, el){
+  document.querySelectorAll('.chain-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+/* ─── LOGO UPLOAD ─── */
+function handleLogoUpload(e){
+  var file = e.target.files[0]; if(!file) return;
+  if(file.size > 512000){ alert('Image too large. Max 500 KB.'); return; }
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    logoDataUrl = ev.target.result;
+    var prev = document.getElementById('upload-preview');
+    var placeholder = document.getElementById('upload-placeholder');
+    var fn = document.getElementById('upload-filename');
+    document.getElementById('preview-img').src = logoDataUrl;
+    prev.style.display = 'block';
+    placeholder.style.display = 'none';
+    fn.style.display = 'block';
+    fn.textContent = '✓ '+file.name+' ('+Math.round(file.size/1024)+' KB)';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ─── STEP INDICATOR ─── */
+function setStep(n){
+  for(var i=1;i<=4;i++){
+    var c = document.getElementById('sc'+i);
+    var l = document.getElementById('sl'+i);
+    if(i < n){ c.className='step-circle done'; l.className='step-label'; }
+    else if(i===n){ c.className='step-circle active'; l.className='step-label active'; }
+    else { c.className='step-circle'; l.className='step-label'; }
+    if(i < 4){ var ln=document.getElementById('line'+i); if(ln) ln.className='step-line'+(i<n?' done':''); }
+  }
+}
+
+/* ─── VANITY ADDRESS (CREATE2) ─── */
+// Factory address stored in localStorage (auto-deployed on first use)
+var VANITY_FACTORY_ADDR = localStorage.getItem('vanity_factory_addr') || '';
+
+// Load factory bytecode from vanity_deployer_data.js
+var VANITY_FACTORY_BYTECODE = (typeof VANITY_DEPLOYER_BYTECODE !== 'undefined') ? VANITY_DEPLOYER_BYTECODE : '';
+var VANITY_FACTORY_ABI = (typeof VANITY_DEPLOYER_ABI !== 'undefined') ? VANITY_DEPLOYER_ABI : [];
+
+async function ensureVanityFactory(signer) {
+  if (VANITY_FACTORY_ADDR) return VANITY_FACTORY_ADDR;
+  // Auto-deploy VanityDeployer
+  setModalStatus((currentLang==='zh'?'🚀 部署 CREATE2 工厂合约...':'🚀 Deploying CREATE2 factory...'));
+  try {
+    var factoryFactory = new ethers.ContractFactory(VANITY_FACTORY_ABI, VANITY_FACTORY_BYTECODE, signer);
+    var factoryContract = await factoryFactory.deploy();
+    setModalStatus((currentLang==='zh'?'等待工厂合约确认...':'Waiting for factory confirmation...'));
+    var factoryReceipt = await factoryContract.deployTransaction.wait(1);
+    VANITY_FACTORY_ADDR = factoryContract.address;
+    localStorage.setItem('vanity_factory_addr', VANITY_FACTORY_ADDR);
+    setModalStatus((currentLang==='zh'?'✅ 工厂合约已部署: ':'✅ Factory deployed: ') + VANITY_FACTORY_ADDR.slice(0,10)+'...');
+    return VANITY_FACTORY_ADDR;
+  } catch(e) {
+    throw new Error('Failed to deploy VanityDeployer factory: ' + (e.reason||e.message));
+  }
+}
+
+async function findSaltForSuffix(suffix, creationCode, factoryAddr) {
+  suffix = suffix.toLowerCase();
+  var salt = ethers.utils.randomBytes(32);
+  var attempts = 0;
+  var maxAttempts = suffix.length <= 3 ? 50000 : (suffix.length <= 4 ? 200000 : 800000);
+  setModalStatus('🔍 ' + (currentLang==='zh'?'碰撞尾号: ':'Vanity mining: ') + '0x...' + suffix + ' (' + (currentLang==='zh'?'尝试':'attempts') + ' 0)');
+  var codeHash = ethers.utils.keccak256(creationCode);
+  while (attempts < maxAttempts) {
+    var saltHex = ethers.utils.hexlify(salt);
+    var encoded = ethers.utils.solidityPack(
+      ['bytes1','address','bytes32','bytes32'],
+      ['0xff', factoryAddr, saltHex, codeHash]
+    );
+    var addr = '0x' + ethers.utils.keccak256(encoded).slice(26);
+    if (addr.toLowerCase().endsWith(suffix)) {
+      return { salt: saltHex, address: addr };
+    }
+    var saltBN = ethers.BigNumber.from(saltHex);
+    salt = ethers.utils.arrayify(saltBN.add(1).toHexString());
+    if (salt.length < 32) { salt = ethers.utils.zeroPad(salt, 32); }
+    attempts++;
+    if (attempts % 10000 === 0) {
+      setModalStatus('🔍 ' + (currentLang==='zh'?'碰撞尾号: 0x...':'Vanity mining: 0x...') + suffix + ' (' + attempts + ' ' + (currentLang==='zh'?'次':'attempts') + ')');
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  throw new Error('Vanity suffix not found within ' + maxAttempts + ' attempts. Try a shorter suffix.');
+}
+
+async function deployWithCreate2(creationCode, saltHex, factoryAddr, signer) {
+  var factoryABI = [{"inputs":[{"name":"bytecode","type":"bytes"},{"name":"salt","type":"bytes32"}],"name":"deploy","outputs":[{"name":"addr","type":"address"}],"stateMutability":"nonpayable","type":"function"}];
+  var factory = new ethers.Contract(factoryAddr, factoryABI, signer);
+  setModalStatus((currentLang==='zh'?'部署中...':'Deploying...'));
+  var tx = await factory.deploy(creationCode, saltHex, { value: 0 });
+  setModalStatus((currentLang==='zh'?'等待确认...':'Waiting for confirmation...'));
+  var receipt = await tx.wait(1);
+  var deployedAddr = null;
+  for (var i = 0; i < receipt.logs.length; i++) {
+    var log = receipt.logs[i];
+    if (log.address.toLowerCase() === factoryAddr.toLowerCase() && log.topics.length >= 2) {
+      deployedAddr = '0x' + log.topics[1].slice(26);
+      break;
+    }
+  }
+  if (!deployedAddr) {
+    var codeHash = ethers.utils.keccak256(creationCode);
+    var encoded = ethers.utils.solidityPack(['bytes1','address','bytes32','bytes32'],['0xff',factoryAddr,saltHex,codeHash]);
+    deployedAddr = '0x' + ethers.utils.keccak256(encoded).slice(26);
+  }
+  return deployedAddr;
+}
+
+/* ─── DEPLOY ─── */
+async function deployToken(){
+  if(!signer){ alert('Please connect your wallet first.'); return; }
+
+  // Read form
+  var name    = document.getElementById('tokenName').value.trim();
+  var symbol  = document.getElementById('tokenSymbol').value.trim().toUpperCase();
+  var supply  = parseInt(document.getElementById('totalSupply').value) || 0;
+  var mint    = parseFloat(document.getElementById('mintCost').value) || 0;
+  var fill    = parseFloat(document.getElementById('fillBNB').value) || 0;
+  var buyT    = parseFloat(document.getElementById('buyTax').value) || 0;
+  var sellT   = parseFloat(document.getElementById('sellTax').value) || 0;
+  var mktBps  = parseInt(document.getElementById('a-mkt').value) || 0;
+  var burnBps = parseInt(document.getElementById('a-burn').value) || 0;
+  var divBps  = parseInt(document.getElementById('a-div').value) || 0;
+  var liqBps  = parseInt(document.getElementById('a-liq').value) || 0;
+  var fundAddr = document.getElementById('marketingWallet').value.trim() || currentAccount;
+  var minHold  = parseInt(document.getElementById('minHold').value) || 0;
+  var desc    = document.getElementById('tokenDesc').value.trim();
+  // Owner = 用户钱包（CREATE2 工厂部署时 msg.sender 是工厂地址，部署后 transferOwnership 转回）
+  var ownerAddr = currentAccount;
+
+  // Validation
+  if(!name){ alert((currentLang==='zh'?'请输入代币名称。':'Token name is required.')); return; }
+  if(!symbol){ alert((currentLang==='zh'?'请输入代币符号。':'Token symbol is required.')); return; }
+  if(supply <= 0){ alert((currentLang==='zh'?'总供应量必须大于 0。':'Total supply must be greater than 0.')); return; }
+  if(mint <= 0){ alert((currentLang==='zh'?'Mint 价格必须大于 0。':'Mint price must be greater than 0.')); return; }
+  if(fill <= 0){ alert((currentLang==='zh'?'募资目标必须大于 0。':'Fundraise target must be greater than 0.')); return; }
+  if(fill < mint){ alert((currentLang==='zh'?'募资目标必须大于等于 Mint 价格。':'Fundraise target must be ≥ mint price.')); return; }
+  var allocTotal = mktBps+burnBps+divBps+liqBps;
+  if(allocTotal !== 100){ alert((currentLang==='zh'?'税收分配之和必须为 100%。当前：':'Tax allocation must sum to exactly 100%. Current: ')+allocTotal+'%'); return; }
+
+  var mintWei = ethers.utils.parseEther(mint.toString());
+  var fillWei = ethers.utils.parseEther(fill.toString());
+  var minHoldWei = ethers.utils.parseEther(minHold.toString());
+
+  openModal();
+  document.getElementById('modal-icon').textContent = '🍞';
+  document.getElementById('modal-title').textContent = I18N[currentLang]['modal.wait'];
+  document.getElementById('modal-desc').textContent = I18N[currentLang]['modal.sign'];
+  setStep(3);
+
+  try {
+    var BYTECODE = CONTRACT_DATA.BYTECODE;
+    var ABI = CONTRACT_DATA.ABI;
+
+    // 编码构造函数参数
+    var iface = new ethers.utils.Interface(ABI);
+    var encodedArgs = iface.encodeDeploy([
+      name, symbol,
+      ethers.BigNumber.from(supply),
+      mintWei, fillWei,
+      Math.round(buyT * 100), Math.round(sellT * 100),
+      mktBps * 100, burnBps * 100, divBps * 100, liqBps * 100,
+      fundAddr,
+      minHoldWei,
+      ownerAddr
+    ]).slice(2); // 去掉 0x
+
+    var creationCode = BYTECODE + encodedArgs;
+    var suffix = document.getElementById('vanitySuffix').value.trim().toLowerCase();
+    suffix = suffix.replace(/^0x/, '');
+
+    var deployedContract = null;
+
+    // Vanity 部署：自动部署工厂 + CREATE2 碰撞
+    if (suffix.length >= 1 && suffix.length <= 8) {
+      try {
+        var factoryAddr = await ensureVanityFactory(signer);
+        setModalStatus((currentLang==='zh'?'🔍 碰撞尾号中...':'🔍 Vanity mining...'));
+        var vanityResult = await findSaltForSuffix(suffix, creationCode, factoryAddr);
+        deployedContract = await deployWithCreate2(creationCode, vanityResult.salt, factoryAddr, signer);
+      } catch(e) {
+        if (confirm((currentLang==='zh'?'尾号碰撞失败或超时：':'Vanity mining failed or timeout: ') + e.message + '\n\n' + (currentLang==='zh'?'是否用随机地址继续部署？':'Deploy with random address instead?'))) {
+          suffix = ''; // 降级为普通部署
+        } else {
+          closeModal(); return;
+        }
+      }
+    }
+
+    if (!deployedContract) {
+      // 普通部署（无尾号 或 碰撞失败用户选择跳过）
+      setModalStatus(I18N[currentLang]['modal.sign']);
+      var factory = new ethers.ContractFactory(ABI, BYTECODE, signer);
+      var contract = await factory.deploy(
+        name, symbol,
+        ethers.BigNumber.from(supply),
+        mintWei, fillWei,
+        Math.round(buyT * 100), Math.round(sellT * 100),
+        mktBps * 100, burnBps * 100, divBps * 100, liqBps * 100,
+        fundAddr,
+        minHoldWei,
+        ownerAddr
+      );
+      setModalStatus((currentLang==='zh'?'等待确认...':'Waiting for confirmation...'));
+      var receipt = await contract.deployTransaction.wait(1);
+      deployedContract = contract.address;
+    }
+
+    // ===== 部署后：CREATE2 工厂部署的子合约 owner 是工厂地址，转移回用户钱包 =====
+    setModalStatus((currentLang==='zh'?'转移合约所有权...':'Transferring ownership...'));
+    try {
+      var tokenContract = new ethers.Contract(deployedContract, ABI, signer);
+      var ownTx = await tokenContract.transferOwnership(currentAccount);
+      await ownTx.wait();
+      console.log('[Ownership] 已转移给', currentAccount);
+    } catch(ownErr){
+      console.warn('[Ownership] 转移失败，请手动调用 transferOwnership:', ownErr.message);
+    }
+
+    // Register to cloud API
+    try {
+      var links = {
+        website: document.getElementById('lnk-website').value.trim() || undefined,
+        twitter:  document.getElementById('lnk-twitter').value.trim()  || undefined,
+        telegram: document.getElementById('lnk-telegram').value.trim() || undefined,
+        discord:  document.getElementById('lnk-discord').value.trim()  || undefined,
+      };
+      Object.keys(links).forEach(function(k){ if(!links[k]) delete links[k]; });
+      await fetch(API_BASE+'/api/tokens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          a: deployedContract,
+          n: name, s: symbol,
+          img: logoDataUrl || '',
+          desc: desc,
+          links: links,
+          wl: 0,
+          deployer: currentAccount,
+          t: Math.floor(Date.now()/1000)
+        })
+      });
+    } catch(e2){ console.warn('Cloud registration failed:', e2.message); }
+
+    // Success state
+    document.getElementById('modal-icon').textContent = '✅';
+    document.getElementById('modal-title').textContent = I18N[currentLang]['modal.success'];
+    document.getElementById('modal-desc').textContent = I18N[currentLang]['modal.live'];
+    document.getElementById('modal-status').style.display = 'none';
+    var cbox = document.getElementById('contract-box');
+    cbox.style.display = 'block';
+    document.getElementById('contract-addr-text').textContent = deployedContract;
+    var bscscanBase = isTestnet ? 'https://testnet.bscscan.com' : 'https://bscscan.com';
+    document.getElementById('btn-bscscan').href = bscscanBase+'/address/'+deployedContract+'#code';
+    document.getElementById('btn-copy').style.display = 'inline-flex';
+    document.getElementById('btn-bscscan').style.display = 'inline-flex';
+    setStep(4);
+
+  } catch(e){
+    console.error('[Deploy Error]', e);
+    document.getElementById('modal-icon').textContent = '❌';
+    document.getElementById('modal-title').textContent = I18N[currentLang]['modal.fail'];
+    document.getElementById('modal-desc').textContent = (e.reason||e.message||'Unknown error.') + '\n\nStack: ' + (e.stack||'N/A');
+    document.getElementById('modal-status').style.display = 'none';
+    setStep(2);
+  }
+}
+
+function openModal(){ document.getElementById('modal-overlay').classList.add('show'); }
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('show'); }
+function setModalStatus(msg){ document.getElementById('modal-status-text').textContent = msg; }
+function copyAddr(){
+  navigator.clipboard.writeText(deployedContract).then(function(){
+    var btn = document.getElementById('btn-copy');
+    btn.textContent = (currentLang==='zh'?'已复制!':'Copied!');
+    setTimeout(function(){ btn.textContent = (currentLang==='zh'?'复制地址':'Copy Address'); }, 2000);
+  });
+}
+
+/* ─── ADMIN ─── */
+function openAdminPanelByAddress(){
+  var addr = prompt((currentLang==='zh'?'输入要管理的合约地址:':'Enter contract address to manage:'));
+  if(addr) window.open('https://bscscan.com/address/'+addr+'#writeContract','_blank');
+}
+
+/* ─── INIT ─── */
+window.addEventListener('load', function(){
+  updateAlloc();
+  document.getElementById('buyTax').dispatchEvent(new Event('input'));
+  document.getElementById('sellTax').dispatchEvent(new Event('input'));
+  applyLang();
+});
+</script>
+</body>
+</html>

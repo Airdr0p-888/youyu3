@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紧急赎回 — SquidLaunch</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    :root {
+      --bg:#030812; --bg2:rgba(6,30,50,.65); --border:rgba(0,212,255,.15);
+      --cyan:#00d4ff; --red:#ff4466; --text:#eaf6ff; --muted:#5a8ab5;
+      --font:'Inter','PingFang SC','Noto Sans SC',system-ui,sans-serif;
+    }
+    body { background:var(--bg); color:var(--text); font-family:var(--font); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .box { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:40px; max-width:480px; width:90%; text-align:center; }
+    .icon { font-size:3rem; margin-bottom:16px; }
+    h1 { font-size:1.4rem; margin-bottom:12px; }
+    p { color:var(--muted); font-size:.9rem; line-height:1.7; margin-bottom:20px; }
+    .warn { background:rgba(255,68,102,.08); border:1px solid rgba(255,68,102,.2); border-radius:10px; padding:14px; font-size:.82rem; color:var(--red); margin-bottom:20px; text-align:left; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 24px; border-radius:10px; font-weight:600; cursor:pointer; border:none; font-size:.9rem; transition:all .2s; text-decoration:none; }
+    .btn-cyan { background:linear-gradient(135deg,var(--cyan),#0099cc); color:#000; }
+    .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="icon">🚨</div>
+    <h1>紧急赎回</h1>
+    <p>如果你的代币合约支持赎回功能，可在此页面输入合约地址并申请赎回。</p>
+    <div class="warn">⚠️ 请务必确认合约地址正确。赎回操作不可逆，赎回后代币将被销毁，你获得对应比例的 BNB。</div>
+    <div style="margin-bottom:16px">
+      <input type="text" id="contractAddr" placeholder="输入代币合约地址 0x..." style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(6,30,50,.65);color:var(--text);font-size:.9rem;" />
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn btn-cyan" onclick="alert('请先连接钱包')">连接钱包并赎回</button>
+      <a href="index.html" class="btn btn-outline">返回首页</a>
+    </div>
+  </div>
+</body>
+</html>
